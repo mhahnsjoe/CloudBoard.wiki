@@ -13,8 +13,8 @@
    git clone https://github.com/mhahnsjoe/CloudBoard.git
    cd CloudBoard```
 2. **Set up environment variables**
-   ```
-   Create api/CloudBoard.Api/appsettings.Development.json:
+   New-Item -Path "api/CloudBoard.Api/appsettings.Development.json" -ItemType "File" -Force
+
 
 ## 📁 Project Structure
 ```
