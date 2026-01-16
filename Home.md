@@ -31,6 +31,7 @@
    ```
 
 Replace the JWT secret with your own value, can get one here: https://randomkeygen.com/jwt-secret
+
 3. **Start the application**
    ```
    docker-compose up --build
