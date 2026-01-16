@@ -29,6 +29,8 @@
 
    New-Item -Path "api/CloudBoard.Api/appsettings.Development.json" -ItemType "File" -Value $jsonContent -Force
    ```
+
+Replace the JWT secret with your own value, can get one here: https://randomkeygen.com/jwt-secret
 3. **Start the application**
    ```
    docker-compose up --build
