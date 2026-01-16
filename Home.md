@@ -14,7 +14,34 @@
    cd CloudBoard```
 2. **Set up environment variables**
    ```
-   New-Item -Path "api/CloudBoard.Api/appsettings.Development.json" -ItemType "File" -Force```
+   $jsonContent = @'
+   {
+     "ConnectionStrings": {
+       "Default": "Host=localhost;Port=5432;Database=cloudboard;Username=postgres;Password=postgres"
+     },
+     "Jwt": {
+       "Secret": "your-local-development-secret-min-32-characters",
+       "Issuer": "CloudBoardAPI",
+       "Audience": "CloudBoardClient"
+     }
+   }
+   '@
+
+   New-Item -Path "api/CloudBoard.Api/appsettings.Development.json" -ItemType "File" -Value $jsonContent -Force
+   ```
+3. **Start the application**
+   ```
+   docker-compose up --build
+   ```
+4. **Access the application**
+   - Frontend: http://localhost:5173
+   - Backend API: http://localhost:5000
+   - Swagger UI: http://localhost:5000/swagger
+
+5. **Create an account**
+   - Navigate to http://localhost:5173/register
+   - Register with email/password
+   - Start creating projects!
 
 ## 📁 Project Structure
 ```
@@ -43,28 +70,5 @@ CloudBoard/
 - CORS configured for specific origins
 Protected API endpoints with [Authorize] attribute
 User-isolated data (users only see their own projects)
-   
-   {
-     "ConnectionStrings": {
-       "Default": "Host=localhost;Port=5432;Database=cloudboard;Username=postgres;Password=postgres"
-     },
-     "Jwt": {
-       "Secret": "your-local-development-secret-min-32-characters",
-       "Issuer": "CloudBoardAPI",
-       "Audience": "CloudBoardClient"
-     }
-   }
-   ```
-3. **Start the application**
-   ```
-   docker-compose up --build
-   ```
-4. **Access the application**
-   - Frontend: http://localhost:5173
-   - Backend API: http://localhost:5000
-   - Swagger UI: http://localhost:5000/swagger
 
-5. **Create an account**
-   - Navigate to http://localhost:5173/register
-   - Register with email/password
-   - Start creating projects!
+***
